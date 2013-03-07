@@ -8,4 +8,34 @@ Commencez par installer les outils nécessaire. Pour cela, suivez [ceci](https:/
 
 Vous voilà prêt, suivez [ceci](https://help.github.com/articles/fork-a-repo) pour savoir comment contribuer.
 
-Suivez maintenant le [guide de développement](develop) pour savoir comment développer le site.
+## Développement
+
+### Installation
+Il vous sera nécessaire d'installer Ruby on Rails. Pour cela, suivez le chapitre 1.2 du [RailsTutorial](http://ruby.railstutorial.org/ruby-on-rails-tutorial-book#sec-up_and_running).
+Le reste du livre est pas mal aussi pour débuter en Ruby on Rails.
+
+### Local set up
+Une fois cela fait, allez dans le dossier `<dossier_où_vous_avez_fait_le_git_clone>/ombtraining` et installez les gems nécessaires
+
+    $ bundle install
+Vous devrez relancer cette commande à chaque fois que vous changez (ou que vous faite un `git pull` qui change) le fichier `Gemfile`.
+
+Il faut maintenant créer la base de donnée.
+
+    $ rake db:create # Crée la base de donnée
+    $ rake db:migrate # Crée toutes les tables, colonnes et index nécessaires
+    $ rake db:populate # Ajoute des données bidons dedans
+    $ rake db:test:prepare # Prépare la base de donnée pour les tests
+
+### Testing
+Pour lancer les tests, écrivez
+
+    $ rspec
+
+### Try it
+Pour essayer le site en local, lancer
+
+    $ rails server # ou rails s
+Cette commande lance un serveur. La commande ne se terminera pas. Pour arrêter le serveur, vous devez faire `Ctrl+C` (non, ce n'est pas copier, copier (resp. coller) dans un terminal, c'est `Ctrl+Shift+C` (resp. `Ctrl+Shift+V`)).
+
+Ouvrez alors un navigateur et allez à l'url `localhost:3000`.
