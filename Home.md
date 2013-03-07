@@ -15,7 +15,11 @@ Il vous sera nécessaire d'installer Ruby on Rails. Pour cela, suivez le chapitr
 Le reste du livre est pas mal aussi pour débuter en Ruby on Rails.
 
 ### Local set up
-Une fois cela fait, allez dans le dossier `<dossier_où_vous_avez_fait_le_git_clone>/ombtraining` et installez les gems nécessaires
+Une fois cela fait, allez dans le dossier `<dossier_où_vous_avez_fait_le_git_clone>/ombtraining`.
+Créez vous d'abord un gemset
+
+    $ rvm use 1.9.3@ombtraining --create --default
+puis installez les gems nécessaires
 
     $ bundle install
 Vous devrez relancer cette commande à chaque fois que vous changez (ou que vous faite un `git pull` qui change) le fichier `Gemfile`.
