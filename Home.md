@@ -21,7 +21,7 @@ Créez vous d'abord un gemset
     $ rvm use 1.9.3@ombtraining --create --default
 puis installez les gems nécessaires
 
-    $ bundle install
+    $ bundle install --without production
 Vous devrez relancer cette commande à chaque fois que vous changez (ou que vous faite un `git pull` qui change) le fichier `Gemfile`.
 
 Il faut maintenant créer la base de donnée.
