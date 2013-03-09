@@ -1,1 +1,0 @@
-Il vous sera nécéssaire d'[installer git](Install%20Git) et de [configurer ssh](http://help.github.com/set-up-git-redirect).
