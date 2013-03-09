@@ -43,3 +43,8 @@ Pour essayer le site en local, lancer
 Cette commande lance un serveur. La commande ne se terminera pas. Pour arrêter le serveur, vous devez faire `Ctrl+C` (non, ce n'est pas copier, copier (resp. coller) dans un terminal, c'est `Ctrl+Shift+C` (resp. `Ctrl+Shift+V`)).
 
 Ouvrez alors un navigateur et allez à l'url `localhost:3000`.
+
+## To do
+- Conclure les changements de sections que tu as entamés (et que j'ai remis correctement dans le nouveau contexte)
+- Instaurer le système de prérequis (juste une table reliant deux chapitres)
+- Commencer à se demander comment instaurer du LaTeX, car on pourrait déjà en inclure dans la description d'un chapitre, et alors ajouter une "preview" du texte, qui convertit en LaTeX :). Du boulot en perspective!
