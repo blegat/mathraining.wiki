@@ -47,4 +47,5 @@ Ouvrez alors un navigateur et allez à l'url `localhost:3000`.
 ## To do
 - Conclure les changements de sections que tu as entamés (et que j'ai remis correctement dans le nouveau contexte)
 - Instaurer le système de prérequis (juste une table reliant deux chapitres)
+- Trier les chapitres d'une section non plus par niveau, mais selon les prérequis et ensuite selon les niveaux. Pour cela, il faut "télécharger" tous les chapitres de la section, et faire un algorithme trouvant le premier chapitre, puis le deuxième, etc. Au début, les chapitres prétendants à la première place sont ceux sans prérequis. On choisit celui avec le niveau le plus faible. On fais -1 au nombre de prérequis des chapitres ayant ce chapitre pour prérequis, on rajoute les chapitres ayant 0 prérequis à notre liste de possibilités, et on choisit comme deuxième chapitre celui de la liste ayant le plus bas niveau. Etc :-). Pas trop compliqué pour des pros de prologin :-)
 - Commencer à se demander comment instaurer du LaTeX, car on pourrait déjà en inclure dans la description d'un chapitre, et alors ajouter une "preview" du texte, qui convertit en LaTeX :). Du boulot en perspective!
