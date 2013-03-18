@@ -44,14 +44,22 @@ Cette commande lance un serveur. La commande ne se terminera pas. Pour arrêter 
 
 Ouvrez alors un navigateur et allez à l'url `localhost:3000`.
 
-## To do
-- Pour les prérequis :
-Mon idée est la suivante. Dans chaque section, les chapitres seraient ordonnés selon les prérequis, de haut en bas avec des flèches sur la droite indiquant ce qu'un chapitre permet de débloquer (les prérequis de quoi il est). Et il y aurait aussi des flèches provenant de la gauche (venant de nulle part) pour indiquer les prérequis extérieurs à la section dans laquelle on se trouve. Bon et alors on fait une page assez similaire au show de section, juste pour les administrateurs. Où les chapitres sont ordonnés de la même façon (disons dans des cases alignées de haut en bas). Et dans la case correspondant à un chapitre, il y a un bouton pour rajouter des prérequis (avec comme propositions les prérequis pas encore déjà mis), et un bouton pour enlever des prérequis (avec comme propositions ceux déjà mis). Mais tous ces prérequis en question ne pourraient être que dans la section dans laquelle on se situe. Si je tiens particulièrement à cette histoire de sections, c'est pour éviter que les gens doivent rajouter des prérequis pour le moment dans le flou le plus complet. Là ils se situent dans un chapitre, ils savent pas du tout où sont les autres chapitres pour le moment, ils savent pas trop pourquoi on va leur refuser (si y'a une boucle ou quoi). Alors que si on permet de changer les prérequis tous sur une même page sur laquelle tout est bien visible, ils pourront comprendre directement ce qu'ils font et verront directement l'impact de ce qu'ils font sur l'ordre des chapitres.
+## Les axiomes de OMBtraining
+Un chapitre a deux statuts : en ligne et en construction. Lorsqu'on rajoute un chapitre, il est bien sûr en construction. Et lorsqu'on le met en ligne, il est visible par les étudiants et on ne peut plus le modifier autant que lorsqu'il était en construction (pour éviter des bugs du genre : un élève a résolu tous les exercices, mais on lui en rajoute encore un, un chapitre A est prérequis de B, un élève finit le A, et un administrateur décide que maintenant, B est prérequis de A...). Je pense que les points suivants règlent tous les problèmes :
 
-- Rajouter une colonne bool "En construction" dans Chapter, de sorte qu'un chapitre en construction ne s'affiche pas chez les étudiants (vu qu'il n'est pas complet, qu'il n'a pas les bons prérequis, etc). Chez les étudiants, on ne prendra donc jamais en compte les chapitres en construction dans leur affichage. Et pour les administrateurs, je propose que dans l'index de chapters, on affiche deux trucs: ce que voit l'étudiant et ce qu'il verrait si les chapitres en constructions ne l'étaient pas (comme ca, celui qui est en train de contruire le chapitre peut le mettre en ligne (on rajoute juste une case "en construction" là où on peut changer le level et la description du chapitre) en sachant ce que ca va donner, et pas à l'aveugle totale. Enfin on peut encore en discuter.
+### Théorie et Problèmes
+Ceux-ci seront toujours modifiables, supprimables, ajoutables, même si le chapitre est en ligne. Ils auront aussi droit à un boutton "mettre en ligne", de sorte qu'un point théorique ou un problème qui n'est pas encore finalisé ne soit pas tout de suite accessible aux étudiants.
 
-- Trier les chapitres d'une section non plus par niveau, mais selon les prérequis et ensuite selon les niveaux. Pour cela, il faut "télécharger" tous les chapitres de la section, et faire un algorithme trouvant le premier chapitre, puis le deuxième, etc. Au début, les chapitres prétendants à la première place sont ceux sans prérequis. On choisit celui avec le niveau le plus faible. On fais -1 au nombre de prérequis des chapitres ayant ce chapitre pour prérequis, on rajoute les chapitres ayant 0 prérequis à notre liste de possibilités, et on choisit comme deuxième chapitre celui de la liste ayant le plus bas niveau. Etc :-). Pas trop compliqué pour des pros de prologin :-)
+### Exercices et QCMs
+* Si le chapitre est en construction, ils sont modifiables, supprimables, ajoutables
+* Si le chapitre est en ligne, ils sont éventuellement supprimables (ce n'est pas très grave si on supprime un exercice que quelqu'un a déjà fait), mais pas ajoutables. On peut toujours les modifier, mais dans une moindre mesure. Si on commence à ajouter des choix à un QCM alors que des gens sont en train d'essayer de le faire, ca va faire un peu bizarre. Donc ils seront juste légèrement modifiables dans le sens où on peut corriger leur énoncé ou l'énoncé des réponses dans le cas d'un QCM, mais plus les réponses à proprement parlé. Si un exercice est vraiment faux et qu'il n'y a pas moyen de le modifier légèrement pour le rendre correct, on n'a plus qu'à le supprimer (il faut tout de même faire attention à mettre des trucs corrects dans un chapitre en ligne, où va le monde?)
 
-- Commencer à se demander comment instaurer du LaTeX, car on pourrait déjà en inclure dans la description d'un chapitre, et alors ajouter une "preview" du texte, qui convertit en LaTeX :)
+### Pour mettre un chapitre en ligne
+* Tous ses prérequis doivent être en ligne
+* Un chapitre essentiel ne peut avoir pour prérequis un chapitre fondamental
 
-Du boulot en perspective!
+### Restriction lorsqu'un chapitre est en ligne
+* Comme dit plus haut, on ne peut plus modifier grandement ses exercices et QCMs
+* On ne peut plus modifier, ajouter, supprimer des prérequis essentiels (j'entends par là non-fondamentaux)
+* On peut toujours modifier, ajouter, supprimer des prérequis fondamentaux (pourvu qu'ils soient en ligne)
+* On peut éventuellement le changer de sections, à condition de ne pas le faire passer du statut d'essentiel à fondamental (ou vice versa). Si on veut le faire passer de Géométrie à Algèbre, il suffit de d'abord le rajouter à Algèbre et puis de l'enlever de Géométrie.
