@@ -29,6 +29,7 @@ Il faut maintenant créer la base de donnée.
     $ rake db:create # Crée la base de donnée
     $ rake db:schema:load # Migre la base de donnée au bon état
     $ rake db:seed # La rempli de donnée importantes
+    $ rake db:populate # Ajoute des données exemples pour tester le layout
     $ rake db:test:prepare # Prépare la base de donnée pour les tests
 
 ### Testing
